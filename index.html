@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>01 商業新聞稿個案研習 - 寫作準備練習</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            /* 繽紛糖果粉彩色系 */
+            --bg-color: #f4f7f6; 
+            --doc-bg: #ffffff;
+            --text-main: #3d4852;
+            --text-muted: #6b7a8f;
+            
+            --candy-pink: #ffb5a7;
+            --candy-peach: #fcd5ce;
+            --candy-yellow: #fdf0d5;
+            --candy-mint: #d8e2dc;
+            --candy-blue: #a3c4f3;
+            --candy-purple: #c8b6ff;
+
+            --accent-main: #f77f00; 
+            --border-color: #e2e8f0;
+            
+            /* 鮮豔色系用於標題與重點 */
+            --strong-blue: #0984e3;
+            --strong-orange: #e17055;
+            --strong-green: #00b894;
+            --strong-pink: #ff7675;
+            --strong-purple: #6c5ce7;
+            --strong-yellow: #fdcb6e;
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", "Heiti TC", sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(#d1d8e0 2px, transparent 2px);
+            background-size: 30px 30px;
+            margin: 0; 
+            padding: 0; 
+            color: var(--text-main); 
+            line-height: 1.7;
+        }
+
+        /* 頂部導航列 */
+        .top-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            padding: 12px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            border-bottom: 3px dashed var(--candy-blue);
+            box-sizing: border-box;
+        }
+
+        .nav-btn {
+            background: #ffffff;
+            color: #6b7a8f;
+            border: 2px solid var(--border-color);
+            padding: 6px 12px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 900;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .nav-btn:hover { background: var(--candy-yellow); border-color: #f6e58d; transform: scale(1.05) rotate(-1deg); color: #3d4852; }
+        .nav-btn.active { background: var(--candy-blue); border-color: var(--candy-blue); color: white; transform: scale(1.05); box-shadow: 0 5px 15px rgba(163, 196, 243, 0.5); }
+        
+        /* 提示解答紅點與呼吸燈特效 */
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.7); }
+            70% { box-shadow: 0 0 0 6px rgba(255, 71, 87, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0); }
+        }
+        .hint-dot {
+            position: absolute;
+            left: -22px;
+            top: 7px;
+            width: 14px;
+            height: 14px;
+            background-color: #ff4757;
+            border-radius: 50%;
+            cursor: pointer;
+            animation: pulse-red 2s infinite;
+            transition: transform 0.2s;
+            z-index: 10;
+        }
+        .hint-dot:hover { transform: scale(1.2); animation: none; }
+
+        /* 教學指引藍點與呼吸燈特效 */
+        @keyframes pulse-blue {
+            0% { box-shadow: 0 0 0 0 rgba(9, 132, 227, 0.7); }
+            70% { box-shadow: 0 0 0 6px rgba(9, 132, 227, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(9, 132, 227, 0); }
+        }
+        .guide-dot {
+            position: absolute;
+            left: -22px;
+            top: 7px;
+            width: 14px;
+            height: 14px;
+            background-color: #0984e3;
+            border-radius: 50%;
+            cursor: pointer;
+            animation: pulse-blue 2s infinite;
+            transition: transform 0.2s;
+            z-index: 10;
+        }
+        .guide-dot:hover { transform: scale(1.2); animation: none; }
+
+        /* 全螢幕彈出提示框 */
+        .error-modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(45, 52, 54, 0.7); z-index: 2000; backdrop-filter: blur(5px);
+            justify-content: center; align-items: center;
+        }
+        .error-modal-box {
+            background: #fff; border-radius: 20px; padding: 30px 40px; max-width: 500px;
+            width: 90%; position: relative; text-align: left;
+            border-top: 10px solid #0984e3; box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            animation: bounceIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .error-close-btn {
+            position: absolute; top: 15px; right: 20px; background: #f1f2f6; border: none;
+            color: #747d8c; font-size: 1.2rem; cursor: pointer; border-radius: 50%;
+            width: 35px; height: 35px; display: flex; justify-content: center; align-items: center;
+            transition: 0.3s;
+        }
+        .error-close-btn:hover { background: #ff7675; color: white; transform: rotate(90deg); }
+
+        /* 報紙排版樣式 */
+        .newspaper-layout {
+            background-color: #fcfaf2; border: 1px solid #dcdde1; padding: 40px 50px;
+            border-radius: 5px; font-family: "MingLiU", "PMingLiU", "Times New Roman", serif;
+            color: #2f3640; box-shadow: 2px 2px 10px rgba(0,0,0,0.05), inset 0 0 40px rgba(0,0,0,0.02);
+            margin-bottom: 40px; position: relative;
+            flex: 1;
+        }
+        .newspaper-layout::before {
+            content: ""; position: absolute; top: 8px; left: 8px; right: 8px; bottom: 8px;
+            border: 1px solid #b2bec3; pointer-events: none;
+        }
+        .newspaper-title {
+            text-align: center; font-size: 2.4rem; font-weight: bold;
+            border-bottom: 2px solid #2f3640; padding-bottom: 10px; margin-bottom: 20px; letter-spacing: 2px;
+        }
+        .newspaper-headline { text-align: center; font-size: 1.6rem; font-weight: bold; margin-bottom: 25px; line-height: 1.5; color: #0984e3; }
+        .newspaper-subhead { font-weight: bold; font-size: 1.25rem; margin-top: 25px; margin-bottom: 10px; color: #0984e3; }
+        .newspaper-text { text-indent: 2em; line-height: 1.8; margin-bottom: 15px; font-size: 1.05rem; text-align: justify; color: #0984e3; }
+
+        /* 互動標記樣式 (HIGHLIGHT) */
+        .hl-target {
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 3px;
+            -webkit-box-decoration-break: clone;
+            box-decoration-break: clone;
+        }
+        /* 預設 HIGHLIGHT 顏色 (黃色) */
+        .hl-target.hl-active {
+            background-color: #ffeaa7; 
+            color: #2d3436; 
+            box-shadow: 0 0 0 2px #ffeaa7; 
+            position: relative;
+        }
+        
+        /* 參加者 HIGHLIGHT 顏色 (紫色) */
+        .hl-target.hl-active.hl-participant {
+            background-color: #a29bfe; 
+            box-shadow: 0 0 0 2px #a29bfe; 
+        }
+        /* 主辦方 HIGHLIGHT 顏色 (青色) */
+        .hl-target.hl-active.hl-organizer {
+            background-color: #81ecec; 
+            box-shadow: 0 0 0 2px #81ecec; 
+        }
+        /* 名人 HIGHLIGHT 顏色 (粉橘色) */
+        .hl-target.hl-active.hl-celebrity {
+            background-color: #fab1a0; 
+            box-shadow: 0 0 0 2px #fab1a0; 
+        }
+
+        /* HIGHLIGHT 彈出的小標籤 */
+        .hl-target.hl-active::after {
+            content: attr(data-current-label);
+            position: absolute;
+            bottom: 100%;
+            left: 0;
+            background-color: #ff7675;
+            color: #fff;
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            white-space: nowrap;
+            font-weight: bold;
+            transform: translateY(2px);
+            z-index: 10;
+            font-family: "Microsoft JhengHei", sans-serif;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* 針對特定顏色的標籤變色 */
+        .hl-target.hl-active.hl-participant::after { background-color: #6c5ce7; }
+        .hl-target.hl-active.hl-organizer::after { background-color: #00cec9; color: #2d3436; }
+        .hl-target.hl-active.hl-celebrity::after { background-color: #e17055; }
+
+        /* 內容概要側邊欄 */
+        .hl-sidebar {
+            width: 250px;
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px dashed #cbd5e0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: sticky;
+            top: 80px;
+            height: max-content;
+        }
+        .hl-sidebar-title {
+            font-weight: 900;
+            color: #2d3436;
+            font-size: 1.1rem;
+            border-bottom: 2px solid var(--candy-yellow);
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .hl-btn {
+            background: white;
+            border: 2px solid #cbd5e0;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            color: #4a5568;
+            cursor: pointer;
+            text-align: left;
+            transition: 0.3s;
+            font-size: 0.95rem;
+        }
+        .hl-btn:hover { background: #e0f2fe; border-color: #0984e3; color: #0984e3; }
+        .hl-btn.active { background: #0984e3; color: white; border-color: #0984e3; box-shadow: 0 4px 10px rgba(9,132,227,0.3); }
+        .hl-btn-clear { text-align: center; background: #ff7675; color: white; border-color: #ff7675; margin-bottom: 10px;}
+        .hl-btn-clear:hover { background: #d63031; border-color: #d63031; color: white; }
+
+        /* 切換標籤 (Tabs) */
+        .tab-btn { flex: 1; text-align: center; padding: 12px 15px; font-weight: 900; font-size: 1.1rem; cursor: pointer; transition: 0.3s; color: #636e72; border: 2px solid transparent; background: #f1f2f6; }
+        .tab-btn.active { background: #fff; color: #0984e3; border-color: var(--candy-blue); border-bottom-color: #fff; border-radius: 10px 10px 0 0; }
+        .tab-btn-container { display: flex; border-bottom: 2px solid var(--candy-blue); margin-bottom: 20px; }
+
+        /* 左下角懸浮下載工具列 */
+        .floating-actions { position: fixed; bottom: 15px; left: 15px; z-index: 1000; display: flex; flex-direction: column; gap: 8px; }
+        .action-btn { padding: 8px 16px; border-radius: 50px; font-size: 0.85rem; font-weight: 900; cursor: pointer; border: none; box-shadow: 0 3px 10px rgba(0,0,0,0.1); transition: all 0.3s; display: flex; align-items: center; gap: 8px; opacity: 0.9; }
+        .action-btn.pdf-btn { background: var(--strong-blue); color: white; }
+        .action-btn.word-btn { background: #2b579a; color: white; }
+        .action-btn.img-btn { background: #00b894; color: white; }
+        .action-btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 6px 15px rgba(0,0,0,0.2); opacity: 1; }
+
+        /* 文件容器 */
+        .document-container { max-width: 1050px; margin: 80px auto 30px; background: var(--doc-bg); border-radius: 30px; box-shadow: 0 15px 35px rgba(0,0,0,0.08), 0 5px 15px rgba(0,0,0,0.03); padding: 50px 60px; min-height: 800px; position: relative; }
+        .page { display: none; animation: bounceIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .page.active { display: block; }
+        @keyframes bounceIn { 
+            0% { opacity: 0; transform: translateY(30px) scale(0.98); } 
+            100% { opacity: 1; transform: translateY(0) scale(1); } 
+        }
+
+        /* 標題與版面樣式 */
+        .title-wrapper { display: flex; align-items: center; justify-content: flex-start; gap: 20px; margin-bottom: 30px; }
+        .num-bubble { position: relative; width: 70px; height: 70px; flex-shrink: 0; }
+        .num-bubble .bg-blob { position: absolute; width: 100%; height: 100%; background: var(--candy-blue); border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; animation: morph 3s ease-in-out infinite; }
+        .num-bubble .num { position: absolute; font-size: 35px; font-weight: 900; color: #fff; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2;}
+        .main-title { font-size: 2.2rem; color: #2d3436; margin: 0; letter-spacing: 2px; font-weight: 900; border: none; padding: 0;}
+        
+        /* 表格更清晰的格線設定 */
+        table.custom-table { width: 100%; border-collapse: collapse; margin-top: 30px; border: 2px solid #cbd5e0; background: #fff;}
+        table.custom-table th { padding: 15px; font-size: 1.1rem; color: #2d3436; text-align: center; font-weight: 900; border: 2px solid #cbd5e0; }
+        table.custom-table td { padding: 15px; border: 2px solid #cbd5e0; vertical-align: middle; }
+
+        /* 文章遊戲區塊 */
+        .game-section { background: #fff; border: 3px dashed #cbd5e0; border-radius: 25px; padding: 35px; margin-bottom: 40px; box-shadow: inset 0 0 20px rgba(0,0,0,0.02); }
+        
+        /* 可輸入互動欄位 */
+        .interactive-input { width: 100%; border: 2px dashed #cbd5e0; border-radius: 8px; padding: 12px; box-sizing: border-box; font-family: inherit; font-size: 1.05rem; color: var(--strong-pink); font-weight: bold; transition: 0.3s; background: #f8fafc; outline: none; min-height: 45px; }
+        .interactive-input:empty::before { content: attr(placeholder); color: #a0aec0; font-weight: normal; }
+        .interactive-input:focus { border-color: var(--candy-blue); background: #f0f7ff; box-shadow: 0 0 10px rgba(163, 196, 243, 0.3); }
+        
+        /* 思考方塊 */
+        .thought-box { background: #f1f2f6; border-radius: 10px; padding: 12px 15px; display: inline-block; font-weight: bold; color: #4a5568; font-size: 0.95rem; border: 1px solid #dcdde1; box-shadow: 2px 2px 5px rgba(0,0,0,0.05); position: relative;}
+        
+        @media (max-width: 900px) {
+            .interactive-article-container { flex-direction: column; }
+            .hl-sidebar { width: 100%; position: static; }
+        }
+
+        @media (max-width: 768px) {
+            .desktop-arrow { display: none !important; }
+        }
+
+        @media print {
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            .top-nav, .floating-actions, .hint-dot, .guide-dot, .desktop-arrow, .hl-sidebar, .tab-btn-container { display: none !important; }
+            @page { margin: 10mm; }
+            body { background-color: #ffffff !important; }
+            .document-container { margin: 0 !important; padding: 0 !important; box-shadow: none !important; border: none !important; max-width: 100% !important; }
+            .page { display: none !important; }
+            .page.active { display: block !important; opacity: 1 !important; transform: none !important; animation: none !important; }
+            .interactive-input { border: 1px solid #a0aec0 !important; background: transparent !important; color: #000 !important; }
+            .newspaper-layout { page-break-inside: avoid !important; border: none !important; box-shadow: none !important; padding: 0 !important;}
+            #sample-article-1, #sample-article-2 { display: block !important; page-break-after: always; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 全局 SVG 箭頭定義 -->
+    <svg style="width:0; height:0; position:absolute;" aria-hidden="true">
+        <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7a8f" />
+            </marker>
+        </defs>
+    </svg>
+
+    <div class="top-nav">
+        <button class="nav-btn active" onclick="switchPage(1)">活動與背景資料</button>
+        <button class="nav-btn" onclick="switchPage(2)">1.1 確定寫作目標</button>
+        <button class="nav-btn" onclick="switchPage(3)">1.2 分析與篩選資料</button>
+        <button class="nav-btn" onclick="switchPage(4)">1.3 文稿結構鋪排</button>
+        <button class="nav-btn" onclick="switchPage(5)">研習筆記 (互動範文)</button>
+    </div>
+
+    <div class="floating-actions">
+        <button class="action-btn pdf-btn" onclick="window.print()" title="將您作答完的當前頁面輸出為 PDF">
+            <i class="fa-solid fa-file-pdf"></i> 儲存本頁 (PDF)
+        </button>
+        <button class="action-btn word-btn" onclick="exportHTMLToWord()" title="將您作答完的當前頁面轉換為 Word">
+            <i class="fa-solid fa-file-word"></i> 儲存本頁 (Word)
+        </button>
+        <button class="action-btn img-btn" onclick="exportToImage(this)" title="將您作答完的當前頁面存為圖片">
+            <i class="fa-solid fa-image"></i> 儲存本頁 (圖片)
+        </button>
+    </div>
+
+    <div id="exportContent" class="document-container">
+        
+        <!-- ================= PAGE 1 (活動資料) ================= -->
+        <div id="page1" class="page active">
+            <div class="title-wrapper">
+                <div class="num-bubble">
+                    <div class="bg-blob" style="background: var(--candy-blue);"></div>
+                    <!-- 依指示將首頁左上的「01」改為「1」 -->
+                    <div class="num">1</div>
+                </div>
+                <h1 class="main-title">商業新聞稿個案研習</h1>
+            </div>
+
+            <p style="font-weight: bold; color: #4a5568; font-size: 1.1rem;">請閱讀「港灣競步賽」活動資料，然後根據下面的步驟，完成 1.1 至 1.3 的寫作準備練習。</p>
+
+            <div class="game-section" style="background: #fdfdfd; border-color: var(--candy-yellow);">
+                <div style="display: flex; flex-wrap: wrap; gap: 30px;">
+                    <!-- 情景區塊 -->
+                    <div style="flex: 1; min-width: 300px;">
+                        <h2 style="color: #2d3436; margin-top: 0;">張晨光</h2>
+                        <p style="color: #636e72; font-weight: bold; margin-bottom: 20px;">港灣有限公司活動統籌及宣傳部主任</p>
+                        <div style="background: #fff; padding: 20px; border-radius: 15px; border-left: 5px solid var(--strong-orange); box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+                            <strong style="color: var(--strong-orange); font-size: 1.2rem;">情景：</strong>
+                            <p style="font-weight: bold; color: #4a5568; line-height: 1.8; margin-bottom: 0;">「港灣競步賽」已經結束，你需要發放一則新聞稿，讓活動可於翌日見報。</p>
+                        </div>
+                        <ul style="list-style: none; padding-left: 0; margin-top: 20px; font-weight: bold; color: #3d4852; line-height: 2;">
+                            <li><span style="background: var(--candy-yellow); color: #fff; padding: 2px 10px; border-radius: 15px; font-weight: 900; margin-right: 10px;">1</span> 確定寫作目標</li>
+                            <li><span style="background: var(--candy-blue); color: #fff; padding: 2px 10px; border-radius: 15px; font-weight: 900; margin-right: 10px;">2</span> 分析、篩選資料</li>
+                            <li><span style="background: var(--candy-pink); color: #fff; padding: 2px 10px; border-radius: 15px; font-weight: 900; margin-right: 10px;">3</span> 鋪排文稿結構</li>
+                        </ul>
+                    </div>
+                    <!-- 任務區塊 (MEMO 紙設計) -->
+                    <div style="flex: 1; min-width: 300px;">
+                        <div style="background: #fef9c3; padding: 25px 20px 20px; border-radius: 2px 15px 2px 15px; box-shadow: 2px 4px 10px rgba(0,0,0,0.1); position: relative; height: 100%; box-sizing: border-box; border-left: 5px solid #facc15;">
+                            <!-- 頂部膠帶特效 -->
+                            <div style="position: absolute; top: -12px; left: 50%; transform: translateX(-50%); width: 60px; height: 25px; background: rgba(255, 255, 255, 0.7); box-shadow: 0 1px 2px rgba(0,0,0,0.1); border-radius: 2px; transform: translateX(-50%) rotate(-2deg);"></div>
+                            
+                            <div style="color: #d97706; font-size: 1.3rem; font-weight: 900; text-align: center; margin-bottom: 15px; border-bottom: 2px dashed #fcd34d; padding-bottom: 10px;">你的任務</div>
+                            <p style="font-weight: bold; color: #4a5568; line-height: 1.8; font-size: 1.1rem; margin-bottom: 30px;">參考下列資料，擬寫一則商業新聞稿，<strong style="color: #b45309;">報道活動的過程及成果，並對參賽者及贊助商表示謝意。</strong></p>
+                            
+                            <div style="position: relative;">
+                                <div class="thought-box" style="width: 100%; box-sizing: border-box; background: #fff; border-color: #fde047;">
+                                    <div style="color: #0984e3; font-weight: 900; margin-bottom: 5px;">思考：</div>
+                                    寫作目標是甚麼？
+                                </div>
+                                <svg class="desktop-arrow" width="50" height="20" style="position: absolute; left: -60px; top: 50%; transform: translateY(-50%); overflow: visible;">
+                                    <path d="M 50 10 L 0 10" stroke="#6b7a8f" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 資料一：員工名片 -->
+            <h3 style="border-bottom: 2px solid var(--candy-yellow); padding-bottom: 5px; display: inline-block; margin-top: 0;">資料一：員工名片</h3>
+            <div style="display: flex; gap: 40px; align-items: center; margin-bottom: 30px; flex-wrap: wrap;">
+                <div class="thought-box" style="position: relative;">
+                    <div style="color: #0984e3; font-weight: 900; margin-bottom: 5px;">思考：</div>
+                    1. 發稿機構？<br>
+                    2. 發稿人？
+                    <svg class="desktop-arrow" width="30" height="20" style="position: absolute; right: -35px; top: 50%; transform: translateY(-50%); overflow: visible;">
+                        <path d="M 0 10 L 30 10" stroke="#6b7a8f" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+                    </svg>
+                </div>
+                <div style="background: #fff; border: 1px solid #cbd5e0; padding: 20px 30px; border-radius: 10px; box-shadow: 2px 2px 10px rgba(0,0,0,0.1); min-width: 350px;">
+                    <div style="text-align: right; margin-bottom: 15px;">
+                        <strong style="font-size: 1.2rem; color: #2d3436;">張晨光 Sunny Cheung</strong><br>
+                        <span style="color: #636e72; font-size: 0.9rem;">活動統籌及宣傳部主任</span>
+                    </div>
+                    <div style="font-size: 0.9rem; color: #2d3436; line-height: 1.6;">
+                        <strong>港灣有限公司</strong><br>
+                        香港九龍灣偉業街 33 號福德廣場港灣總部大樓<br>
+                        電話：(852) 25878 8888 &nbsp;&nbsp; 傳真：(852) 25878 8999<br>
+                        電郵：ckcheung@harbor.com.hk
+                    </div>
+                </div>
+            </div>
+
+            <!-- 資料二：公司資料 -->
+            <h3 style="border-bottom: 2px solid var(--candy-yellow); padding-bottom: 5px; display: inline-block;">資料二：公司資料</h3>
+            <div style="display: flex; gap: 40px; align-items: stretch; margin-bottom: 40px; flex-wrap: wrap;">
+                <div style="background: #fdfdfd; border: 1px solid var(--candy-mint); padding: 20px; border-radius: 10px; flex: 1; min-width: 300px; font-weight: bold; color: #4a5568; line-height: 1.8;">
+                    <strong>公司名稱：</strong> 港灣有限公司<br>
+                    <strong>成立日期：</strong> 1976 年 10 月 27 日<br>
+                    <strong>業務範圍：</strong> 發展住宅及商業項目、並提供物業租賃及管理、廣告、電訊服務、國際顧問服務等
+                </div>
+                <div class="thought-box" style="display: flex; flex-direction: column; justify-content: center; position: relative;">
+                    <div style="color: #0984e3; font-weight: 900; margin-bottom: 5px;">思考：</div>
+                    <span style="color: #636e72;">提示：寫作前，宜先篩選資料</span>
+                    <svg class="desktop-arrow" width="30" height="20" style="position: absolute; left: -35px; top: 50%; transform: translateY(-50%); overflow: visible;">
+                        <path d="M 30 10 L 0 10" stroke="#6b7a8f" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- 資料三：活動資料 -->
+            <h3 style="border-bottom: 2px solid var(--candy-yellow); padding-bottom: 5px; display: inline-block;">資料三：活動資料</h3>
+            <div style="display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap;">
+                <div class="thought-box" style="background: #e2e8f0;">
+                    <div style="color: #0984e3; font-weight: 900; margin-bottom: 5px;">思考：</div>
+                    1. 有需要於新聞稿中列出所有資料嗎？<br>
+                    2. 哪些資料有新聞價值？
+                </div>
+            </div>
+            
+            <div style="background: #fff9e6; border: 3px solid var(--candy-yellow); border-radius: 15px; padding: 25px; margin-bottom: 30px;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 40px;">
+                    <div style="flex: 1; min-width: 300px;">
+                        <strong style="font-size: 1.2rem; color: #2d3436;">活動背景</strong>
+                        <ol style="font-weight: bold; color: #4a5568; line-height: 1.8; margin-top: 10px; padding-left: 20px;">
+                            <li>舉辦目的：
+                                <ol style="list-style-type: lower-alpha; padding-left: 25px;">
+                                    <li>推廣「步行有益身心」的訊息；</li>
+                                    <li>為醫務管理局「健康資訊天地」籌款。</li>
+                                </ol>
+                            </li>
+                            <li style="margin-top: 5px;">首次舉辦年份及報名人數：2011 年，650 人</li>
+                        </ol>
+                        <div style="font-weight: bold; color: #4a5568; margin-top: 10px; border-left: 4px solid var(--strong-yellow); padding-left: 10px;">今屆報名人數：2880 人</div>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 20px;">
+                        <div class="thought-box" style="background: #e2e8f0; position: relative;">
+                            <div style="color: #0984e3; font-weight: 900; margin-bottom: 5px;">思考：</div>
+                            這項活動的價值何在？<br>1. 活動屬甚麼性質？<br>2. 對參加者來說，有何特別意義？
+                            <svg class="desktop-arrow" width="30" height="20" style="position: absolute; left: -35px; top: 50%; transform: translateY(-50%); overflow: visible;">
+                                <path d="M 30 10 L 0 10" stroke="#6b7a8f" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+                            </svg>
+                        </div>
+                        <div class="thought-box" style="background: #e2e8f0; position: relative;">
+                            <div style="color: #0984e3; font-weight: 900; margin-bottom: 5px;">思考：</div>
+                            這些數字說明了甚麼？
+                            <svg class="desktop-arrow" width="30" height="20" style="position: absolute; left: -35px; top: 50%; transform: translateY(-50%); overflow: visible;">
+                                <path d="M 30 10 L 0 10" stroke="#6b7a8f" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <hr style="border-top: 1px dashed #cbd5e0; margin: 25px 0;">
+
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 40px;">
+                    <div>
+                        <strong style="font-size: 1.2rem; color: #2d3436;">本年度「港灣競步賽」：</strong>
+                        <ol style="font-weight: bold; color: #4a5568; line-height: 1.8; margin-top: 10px; padding-left: 20px;">
+                            <li>日期：2020 年 3 月 1 日</li>
+                            <li>時間：07:30-14:30</li>
+                            <li>地點：中環遮打花園</li>
+                        </ol>
+                    </div>
+                    <div class="thought-box" style="background: #e2e8f0; position: relative;">
+                        <div style="color: #0984e3; font-weight: 900; margin-bottom: 5px;">思考：</div>
+                        此部分資料包含導語需要展示<br>的全部要素 (5Ws+1H) 嗎？
+                        <svg class="desktop-arrow" width="30" height="20" style="position: absolute; left: -35px; top: 50%; transform: translateY(-50%); overflow: visible;">
+                            <path d="M 30 10 L 0 10" stroke="#6b7a8f" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <hr style="border-top: 1px dashed #cbd5e0; margin: 30px 0;">
+                
+                <strong style="font-size: 1.2rem; color: #2d3436; margin-bottom: 15px; display: block;">「港灣競步賽」各組別得獎名單 (節錄)：</strong>
+                <table class="custom-table">
+                    <thead>
+                        <tr><th colspan="5" style="background: var(--candy-yellow);">個人組別</th></tr>
+                        <tr style="background: #fdfdfd; font-size: 0.95rem;">
+                            <th style="width: 10%;"></th>
+                            <th style="width: 22.5%;">男子精英組<br>(10公里本地賽)</th>
+                            <th style="width: 22.5%;">女子精英組<br>(10公里本地賽)</th>
+                            <th style="width: 22.5%;">男子精英組<br>(10公里國際賽)</th>
+                            <th style="width: 22.5%;">女子精英組<br>(10公里國際賽)</th>
+                        </tr>
+                    </thead>
+                    <tbody style="text-align: center; font-weight: bold; color: #4a5568;">
+                        <tr><td>冠</td><td>謝洪震</td><td>吳文少</td><td>劉文健 (中華台北)</td><td>田中由子 (日本)</td></tr>
+                        <tr><td>亞</td><td>鄭亞希</td><td>郭盈魅</td><td>Dean Joshua (澳洲)</td><td>李化名 (中國)</td></tr>
+                        <tr><td>季</td><td>周全新</td><td>王陶進</td><td>KraibutrBaharn (泰國)</td><td>Meriam Dayang (馬來西亞)</td></tr>
+                    </tbody>
+                </table>
+                <table class="custom-table" style="margin-top: 15px; background: #fff;">
+                    <thead>
+                        <tr><th colspan="4" style="background: #a3c4f3; color: white;">公司組別</th></tr>
+                        <tr style="background: #fdfdfd; font-size: 0.95rem;">
+                            <th style="width: 10%;"></th>
+                            <th style="width: 30%;">公司形象獎</th>
+                            <th style="width: 30%;">公司啦啦隊獎</th>
+                            <th style="width: 30%;">最高籌款獎</th>
+                        </tr>
+                    </thead>
+                    <tbody style="text-align: center; font-weight: bold; color: #4a5568;">
+                        <tr><td>金</td><td>中其香港慈善基金</td><td>香江電力有限公司</td><td>信募集團</td></tr>
+                        <tr><td>銀</td><td>消防處</td><td>貿發局</td><td>港灣公司</td></tr>
+                    </tbody>
+                </table>
+                <p style="font-weight: bold; color: #636e72; margin-top: 15px;">* 參與「港灣競步賽」的公司總數：57 間</p>
+
+                <hr style="border-top: 1px dashed #cbd5e0; margin: 30px 0;">
+
+                <!-- 活動程序表與總結 -->
+                <strong style="font-size: 1.2rem; color: #2d3436; margin-bottom: 15px; display: block;">活動程序表</strong>
+                <table class="custom-table" style="margin-top: 0; background: #fff;">
+                    <thead>
+                        <tr>
+                            <th style="background: var(--candy-pink); color: white; width: 30%;">項目</th>
+                            <th style="background: #e2f0cb; width: 70%;">負責人 / 嘉賓</th>
+                        </tr>
+                    </thead>
+                    <tbody style="font-weight: bold; color: #4a5568;">
+                        <tr><td>1. 剪綵儀式</td><td>方申力 (競步大使)、港灣公司董事局成員吳真理、港灣行政總裁周其風、港灣公司主席陳浩鋒、香江業餘田徑總會會長毛可瑞、香江業餘田徑總會主席梁仁洪</td></tr>
+                        <tr><td>2. 起步式</td><td>方申力 (競步大使)</td></tr>
+                        <tr><td>3. 個人賽</td><td>工作人員 / 義工</td></tr>
+                        <tr><td>4. 公司賽</td><td>工作人員 / 義工</td></tr>
+                        <tr><td>5. 公佈個人賽結果及頒發獎項</td><td>港灣行政總裁周其風</td></tr>
+                        <tr><td>6. 公佈公司賽結果及頒發獎項</td><td>港灣行政總裁周其風</td></tr>
+                        <tr><td>7. 支票頒贈儀式</td><td>港灣行政總裁周其風、醫務管理局主席梁仁洪</td></tr>
+                        <tr><td>8. 閉幕致辭</td><td>港灣公司主席陳浩鋒</td></tr>
+                    </tbody>
+                </table>
+
+                <div style="margin-top: 30px;">
+                    <strong style="font-size: 1.2rem; color: #2d3436;">活動總結：</strong>
+                    <ol style="font-weight: bold; color: #4a5568; line-height: 1.8; margin-top: 10px;">
+                        <li>籌得款項：133 萬港元</li>
+                        <li>善款用途：全數捐給醫務管理局「健康資訊天地」，以支持「理想 BMI ── 防洪工程」，推行健康教育及預防疾病工作</li>
+                        <li>活動贊助商：信募集團、香江電力、中其香港有限公司</li>
+                        <li>活動照片：(剪綵儀式、起步儀式、公司啦啦隊、頒發獎項及頒贈支票)<br>
+                            <img src="l3p1.jpg" alt="活動照片" style="max-width: 100%; width: 550px; height: auto; margin-top: 15px; border-radius: 8px; border: 2px solid #cbd5e0; box-shadow: 0 4px 10px rgba(0,0,0,0.1); display: block;">
+                        </li>
+                    </ol>
+                    <div class="thought-box" style="background: #f1f2f6; margin-left: 20px;">
+                        <div style="color: #0984e3; font-weight: 900; margin-bottom: 5px;">思考：</div>
+                        提示：這些照片，展示了活動的現場畫面，有助描寫活動盛況。
+                    </div>
+                </div>
+
+                <hr style="border-top: 1px dashed #cbd5e0; margin: 30px 0;">
+
+                <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 300px; background: #fff0f6; padding: 20px; border-radius: 10px; border: 1px solid var(--candy-pink);">
+                        <strong style="color: #2d3436; font-size: 1.1rem; display: block; margin-bottom: 10px;">嘉賓感想撮要：</strong>
+                        <div style="font-weight: bold; color: #4a5568; line-height: 1.6;">
+                            <span style="color: var(--strong-pink);">方申力 (訪問節錄)</span>
+                            <ol style="padding-left: 20px; margin-top: 5px;">
+                                <li>成為競步大使感榮幸</li>
+                                <li>認為多做運動對身體有好處</li>
+                                <li>參加 10 公里賽，輕鬆走畢全程</li>
+                                <li>目的：強身健體，做善事</li>
+                                <li>會繼續參加，創造更好成績</li>
+                            </ol>
+                        </div>
+                        <div style="font-weight: bold; color: #4a5568; line-height: 1.6; margin-top: 15px;">
+                            <span style="color: var(--strong-pink);">陳浩鋒 (閉幕致辭節錄)</span>
+                            <ol style="padding-left: 20px; margin-top: 5px;">
+                                <li>來年繼續跟香江業餘田徑總會合作，舉辦有益健康的活動</li>
+                                <li>目標：帶動市民，邁向健康生活</li>
+                                <li>籌得百多萬善款，感到滿意，來屆再接再厲</li>
+                                <li>感謝市民及各大機構參與，感謝贊助商的支持</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div style="flex: 1; min-width: 300px; background: #f0f7ff; padding: 20px; border-radius: 10px; border: 1px solid var(--candy-blue);">
+                        <strong style="color: #2d3436; font-size: 1.1rem; display: block; margin-bottom: 10px;">參賽選手、公司獲獎感言撮要：</strong>
+                        <table class="custom-table" style="margin-top: 0; background: #fff;">
+                            <thead>
+                                <tr>
+                                    <th style="background: var(--candy-yellow); width: 35%;">參賽者 / 公司</th>
+                                    <th style="background: #a3c4f3; color: white;">獲獎感言</th>
+                                </tr>
+                            </thead>
+                            <tbody style="font-weight: bold; color: #4a5568; font-size: 0.9rem;">
+                                <tr><td>劉文健<br><span style="font-size: 0.8rem; color: #7f8fa6;">10公里國際賽冠軍男子精英組</span></td><td>• 希望透過比賽讓更多人了解健康問題，有效預防疾病<br>• 輸贏不重要</td></tr>
+                                <tr><td>田中由子<br><span style="font-size: 0.8rem; color: #7f8fa6;">10公里國際賽女子精英組</span></td><td>• 不在意自己的名次<br>• 身體力行為慈善籌款非常有意義</td></tr>
+                                <tr><td>中其香港慈善基金<br><span style="font-size: 0.8rem; color: #7f8fa6;">形象金獎</span></td><td>• 參賽服裝是公司同事花心思自己製作的<br>• 活動既健康又有趣，來年再接再厲</td></tr>
+                                <tr><td>香江電力有限公司<br><span style="font-size: 0.8rem; color: #7f8fa6;">啦啦隊金獎</span></td><td>• 組織啦啦隊提升了公司團隊的凝聚力<br>• 希望下屆再來參加</td></tr>
+                                <tr><td>信募集團<br><span style="font-size: 0.8rem; color: #7f8fa6;">最高籌款獎</span></td><td>• 感謝公司員工和市民的支持<br>• 希望明年有更好的成績</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 2 (1.1) ================= -->
+        <div id="page2" class="page">
+            <div class="title-wrapper">
+                <div class="num-bubble">
+                    <div class="bg-blob" style="background: var(--candy-yellow);"></div>
+                    <div class="num" style="color: #3d4852;">1.1</div>
+                </div>
+                <h1 class="main-title">確定寫作目標</h1>
+            </div>
+
+            <p style="font-weight: bold; color: #4a5568; font-size: 1.1rem;"><i class="fa-solid fa-pencil" style="color: var(--strong-orange);"></i> 請根據活動資料完成下表。</p>
+
+            <table class="custom-table" style="border-color: var(--candy-yellow);">
+                <thead>
+                    <tr><th colspan="2" style="background: var(--candy-yellow);">確定寫作目標</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="width: 20%; font-weight: 900; text-align: center; position: relative;">
+                            <span class="hint-dot" style="left: 15px; top: 50%; margin-top: -7px;" onclick="toggleAnswer('ans-prep-1-1')" title="點擊查看參考答案"></span>
+                            1. 寫作目標
+                        </td>
+                        <td>
+                            <div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 15px; flex-wrap: wrap;">
+                                <span style="font-weight: bold; color: #4a5568;">報道</span>
+                                <div class="interactive-input" contenteditable="true" style="flex: 1; min-width: 200px; display: inline-block;"></div>
+                            </div>
+                            <div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 15px; flex-wrap: wrap;">
+                                <span style="font-weight: bold; color: #4a5568;">為</span>
+                                <div class="interactive-input" contenteditable="true" style="flex: 1; min-width: 150px; display: inline-block;"></div>
+                                <span style="font-weight: bold; color: #4a5568;">建立正面形象，</span>
+                                <div class="interactive-input" contenteditable="true" style="flex: 1; min-width: 200px; display: inline-block;"></div>
+                            </div>
+                            <div id="ans-prep-1-1" style="display: none; color: #e84393; font-weight: bold; padding: 10px; background: #fff0f6; border-radius: 8px;">
+                                參考答案：報道 <u>港灣競步賽的活動盛況及成果</u><br>
+                                為 <u>港灣有限公司和其他協辦機構</u> 建立正面形象，<u>讓公眾對活動留下印象，吸引下次增加</u>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 900; text-align: center; position: relative;">
+                            <span class="hint-dot" style="left: 15px; top: 50%; margin-top: -7px;" onclick="toggleAnswer('ans-prep-1-2')" title="點擊查看參考答案"></span>
+                            2. 目標讀者
+                        </td>
+                        <td>
+                            <div class="interactive-input" contenteditable="true"></div>
+                            <div id="ans-prep-1-2" style="display: none; color: #e84393; font-weight: bold; margin-top: 5px;">參考答案：公眾</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 900; text-align: center; position: relative;">
+                            <span class="hint-dot" style="left: 15px; top: 50%; margin-top: -7px;" onclick="toggleAnswer('ans-prep-1-3')" title="點擊查看參考答案"></span>
+                            3. 新聞價值
+                        </td>
+                        <td>
+                            <div class="interactive-input" contenteditable="true" style="min-height: 80px;"></div>
+                            <div id="ans-prep-1-3" style="display: none; color: #e84393; font-weight: bold; margin-top: 5px; line-height: 1.6;">
+                                參考答案：籌款數額大，參加人數多，影響範圍廣<br>
+                                籌款數字達 133 萬港元，吸引近 3 千多名選手、及近 60 家公司參與，影響範圍廣
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ================= PAGE 3 (1.2) ================= -->
+        <div id="page3" class="page">
+            <div class="title-wrapper">
+                <div class="num-bubble">
+                    <div class="bg-blob" style="background: var(--candy-mint);"></div>
+                    <div class="num" style="color: #3d4852;">1.2</div>
+                </div>
+                <h1 class="main-title">分析、篩選資料</h1>
+            </div>
+            
+            <p style="font-weight: bold; color: #4a5568; font-size: 1.1rem;"><i class="fa-solid fa-pencil" style="color: var(--strong-green);"></i> 請根據活動資料完成下表，篩選出新聞稿寫作所需要的內容。</p>
+
+            <table class="custom-table" style="border-color: var(--candy-purple);">
+                <thead>
+                    <tr><th colspan="2" style="background: #e5d9f2; color: #2d3436;">分析、篩選資料</th></tr>
+                    <tr style="background: #f8f0fc;">
+                        <th style="width: 25%;">內容概要</th>
+                        <th>具體內容</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="font-weight: 900; position: relative; text-align: center;">
+                            <span class="hint-dot" style="left: 15px; top: 50%; margin-top: -7px;" onclick="toggleAnswer('ans-prep-2-1')" title="點擊查看參考答案"></span>
+                            1. 標題
+                        </td>
+                        <td>
+                            <div class="interactive-input" contenteditable="true"></div>
+                            <div id="ans-prep-2-1" style="display: none; color: #e84393; font-weight: bold; margin-top: 5px;">參考答案：「港灣競步賽」圓滿結束 共籌得善款 133 萬元</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 900; position: relative; text-align: center;">
+                            <span class="hint-dot" style="left: 15px; top: 25px;" onclick="toggleAnswer('ans-prep-2-2')" title="點擊查看參考答案"></span>
+                            2. 導語 (5W+1H)
+                        </td>
+                        <td>
+                            <div style="display: grid; grid-template-columns: 60px 1fr; gap: 10px; align-items: center; margin-bottom: 10px;">
+                                <strong style="color: #4a5568;">何人：</strong>
+                                <div class="interactive-input" contenteditable="true" style="min-height: 35px; padding: 5px;"></div>
+                            </div>
+                            <div style="display: grid; grid-template-columns: 60px 1fr; gap: 10px; align-items: center; margin-bottom: 10px;">
+                                <strong style="color: #4a5568;">何事：</strong>
+                                <div class="interactive-input" contenteditable="true" style="min-height: 35px; padding: 5px;"></div>
+                            </div>
+                            <div style="display: grid; grid-template-columns: 60px 1fr; gap: 10px; align-items: center; margin-bottom: 10px;">
+                                <strong style="color: #4a5568;">何時：</strong>
+                                <div class="interactive-input" contenteditable="true" style="min-height: 35px; padding: 5px;"></div>
+                            </div>
+                            <div style="display: grid; grid-template-columns: 60px 1fr; gap: 10px; align-items: center; margin-bottom: 10px;">
+                                <strong style="color: #4a5568;">何地：</strong>
+                                <div class="interactive-input" contenteditable="true" style="min-height: 35px; padding: 5px;"></div>
+                            </div>
+                            <div style="display: grid; grid-template-columns: 60px 1fr; gap: 10px; align-items: center; margin-bottom: 10px;">
+                                <strong style="color: #4a5568;">為何：</strong>
+                                <div class="interactive-input" contenteditable="true" style="min-height: 35px; padding: 5px;"></div>
+                            </div>
+                            <div style="display: grid; grid-template-columns: 60px 1fr; gap: 10px; align-items: center; margin-bottom: 10px;">
+                                <strong style="color: #4a5568;">如何：</strong>
+                                <div class="interactive-input" contenteditable="true" style="min-height: 35px; padding: 5px;"></div>
+                            </div>
+                            <div id="ans-prep-2-2" style="display: none; color: #e84393; font-weight: bold; margin-top: 15px; padding: 10px; background: #fff0f6; border-radius: 8px; line-height: 1.6;">
+                                參考答案：<br>何人：港灣有限公司與香江業餘田徑總會<br>何事：「港灣競步賽」順利結束<br>何時：昨天<br>何地：中環遮打花園<br>為何：為醫務管理局「健康資訊天地」籌款<br>如何：吸引近三千多名選手參加
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 900; position: relative; text-align: center;">
+                            <span class="hint-dot" style="left: 15px; top: 50%; margin-top: -7px;" onclick="toggleAnswer('ans-prep-2-3')" title="點擊查看參考答案"></span>
+                            3. 活動成果
+                        </td>
+                        <td>
+                            <div class="interactive-input" contenteditable="true"></div>
+                            <div id="ans-prep-2-3" style="display: none; color: #e84393; font-weight: bold; margin-top: 5px;">參考答案：籌得 133 萬元善款</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 900; position: relative; text-align: center;">
+                            <span class="hint-dot" style="left: 15px; top: 25px;" onclick="toggleAnswer('ans-prep-2-4')" title="點擊查看參考答案"></span>
+                            <span class="guide-dot" style="left: 15px; bottom: 25px;" onclick="showGuideModal('教學建議', '引導學生從資料中尋找活動意義，並加以補充。')" title="點擊查看教學指引"></span>
+                            4. 活動意義 / 目的
+                        </td>
+                        <td>
+                            <div class="interactive-input" contenteditable="true" style="min-height: 80px;"></div>
+                            <div id="ans-prep-2-4" style="display: none; color: #e84393; font-weight: bold; margin-top: 5px; line-height: 1.6;">
+                                參考答案：<br>▶ 為醫務管理局「健康資訊天地」籌款，以推行健康教育及預防疾病的工作<br>▶ 推廣「步行有益身心」的訊息，帶動市民，邁向健康生活
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 900; position: relative; text-align: center;">
+                            <span class="hint-dot" style="left: 15px; top: 50%; margin-top: -7px;" onclick="toggleAnswer('ans-prep-2-5')" title="點擊查看參考答案"></span>
+                            5. 活動盛況
+                        </td>
+                        <td>
+                            <div class="interactive-input" contenteditable="true" style="min-height: 80px;"></div>
+                            <div id="ans-prep-2-5" style="display: none; color: #e84393; font-weight: bold; margin-top: 5px; line-height: 1.6;">
+                                參考答案：▶ 比賽情況 ▶ 啦啦隊表演情況 ▶ 選手及公司獲獎情況
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 900; position: relative; text-align: center;">
+                            <span class="hint-dot" style="left: 15px; top: 25px;" onclick="toggleAnswer('ans-prep-2-6')" title="點擊查看參考答案"></span>
+                            <span class="guide-dot" style="left: 15px; bottom: 25px;" onclick="showGuideModal('教學建議', '引導學生將引述的內容，用於表達不同的內容重點，如活動意義、盛況及結尾建立正面形象的部分。')" title="點擊查看教學指引"></span>
+                            6. 主辦方 / 名人 / 參加者感言
+                        </td>
+                        <td>
+                            <div class="interactive-input" contenteditable="true" style="min-height: 100px;"></div>
+                            <div id="ans-prep-2-6" style="display: none; color: #e84393; font-weight: bold; margin-top: 5px; line-height: 1.6;">
+                                參考答案：<br>▶ 港灣主席對參加者及相關機構表示感謝，希望來屆再接再厲<br>▶ 競步大使方申力指，比賽既可強身健體，又可做善事，很榮幸成為競步大使<br>▶ 獲獎選手表示，活動能為有需要的人籌款，很有意義<br>▶ 參與公司希望下屆繼續參加
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ================= PAGE 4 (1.3) ================= -->
+        <div id="page4" class="page">
+            <div class="title-wrapper">
+                <div class="num-bubble">
+                    <div class="bg-blob" style="background: var(--candy-pink);"></div>
+                    <div class="num" style="color: #3d4852;">1.3</div>
+                </div>
+                <h1 class="main-title">鋪排文稿結構</h1>
+            </div>
+
+            <p style="font-weight: bold; color: #4a5568; font-size: 1.1rem;"><i class="fa-solid fa-pencil" style="color: var(--strong-pink);"></i> 請根據活動的目標和內容將 1.2 的內容概要填入下面的空格內，完成新聞稿的結構鋪排。</p>
+            
+            <div style="text-align: center; margin: 40px 0;">
+                <div style="border: 2px solid var(--strong-yellow); border-radius: 30px; padding: 10px 40px; display: inline-block; font-weight: 900; font-size: 1.2rem; color: #2d3436; margin-bottom: 20px;">標題</div>
+            </div>
+
+            <!-- 參考結構區塊 (使用 SVG 繪製超清晰的倒金字塔) -->
+            <div style="display: flex; gap: 40px; flex-wrap: wrap; justify-content: center; margin-bottom: 60px;">
+                
+                <!-- 結構一 -->
+                <div style="flex: 1; min-width: 320px; max-width: 450px; position: relative;">
+                    <strong style="color: var(--text-muted); font-size: 1.1rem; display: block; margin-bottom: 20px; text-align: center;">參考結構一</strong>
+                    
+                    <div style="position: relative; height: 350px;">
+                        <!-- SVG 極清晰倒金字塔邊框 -->
+                        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;">
+                            <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
+                                <polygon points="1,1 99,1 50,99" fill="#fdfdfd" stroke="#2d3436" stroke-width="2" stroke-linejoin="round"/>
+                                <line x1="13" y1="25" x2="87" y2="25" stroke="#2d3436" stroke-width="2" />
+                                <line x1="26" y1="50" x2="74" y2="50" stroke="#2d3436" stroke-width="2" />
+                                <line x1="38" y1="75" x2="62" y2="75" stroke="#2d3436" stroke-width="2" />
+                            </svg>
+                        </div>
+                        
+                        <!-- Content layers -->
+                        <div style="position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; height: 350px;">
+                            <div style="height: 25%; width: 70%; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                                <span class="hint-dot" style="position: relative; left: auto; top: auto; display: inline-block; margin-bottom: 5px;" onclick="toggleAnswer('ans-struct-1-1')" title="點擊查看參考答案"></span>
+                                <div class="interactive-input" contenteditable="true" style="width: 100%; min-height: 25px; padding: 2px; text-align: center; font-size: 0.9rem; background: transparent; border-color: transparent;"></div>
+                                <div id="ans-struct-1-1" style="display: none; color: #ff7675; font-weight: bold; font-size: 0.85rem; text-align: center; line-height: 1.4;">(5W+1H+ 活動成果)<br><span style="font-size: 0.75rem; color: #0984e3;">(成果是公益活動的重要元素，所以需要在導語提及)</span></div>
+                            </div>
+                            <div style="height: 25%; width: 50%; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                                <span class="hint-dot" style="position: relative; left: auto; top: auto; display: inline-block; margin-bottom: 5px;" onclick="toggleAnswer('ans-struct-1-2')" title="點擊查看參考答案"></span>
+                                <div class="interactive-input" contenteditable="true" style="width: 100%; min-height: 25px; padding: 5px; text-align: center; font-size: 0.9rem; background: transparent; border-color: transparent;"></div>
+                                <div id="ans-struct-1-2" style="display: none; color: #ff7675; font-weight: bold; font-size: 0.9rem; text-align: center;">活動意義 / 目的</div>
+                            </div>
+                            <div style="height: 25%; width: 35%; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                                <span class="hint-dot" style="position: relative; left: auto; top: auto; display: inline-block; margin-bottom: 5px;" onclick="toggleAnswer('ans-struct-1-3')" title="點擊查看參考答案"></span>
+                                <div class="interactive-input" contenteditable="true" style="width: 100%; min-height: 25px; padding: 2px; text-align: center; font-size: 0.9rem; background: transparent; border-color: transparent;"></div>
+                                <div id="ans-struct-1-3" style="display: none; color: #ff7675; font-weight: bold; font-size: 0.85rem; text-align: center;">活動盛況<br>名人 / 參加者感言</div>
+                            </div>
+                            <div style="height: 25%; width: 20%; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; padding-top: 5px;">
+                                <span class="hint-dot" style="position: relative; left: auto; top: auto; display: inline-block; margin-bottom: 5px;" onclick="toggleAnswer('ans-struct-1-4')" title="點擊查看參考答案"></span>
+                                <div class="interactive-input" contenteditable="true" style="width: 100%; min-height: 25px; padding: 2px; text-align: center; font-size: 0.8rem; background: transparent; border-color: transparent;"></div>
+                                <div id="ans-struct-1-4" style="display: none; color: #ff7675; font-weight: bold; font-size: 0.8rem; text-align: center;">主辦方感言</div>
+                            </div>
+                        </div>
+
+                        <!-- Labels on the right -->
+                        <div style="position: absolute; right: -80px; top: 10%; font-weight: 900; background: #e2e8f0; padding: 5px 15px; border-radius: 10px; color: #2d3436;">導語</div>
+                        <div style="position: absolute; right: -80px; top: 40%; font-weight: 900; background: #fdfdfd; padding: 5px 15px; border-radius: 10px; color: #2d3436; border: 1px solid #cbd5e0;">主體</div>
+                        <div style="position: absolute; right: -80px; top: 80%; font-weight: 900; background: #fdfdfd; padding: 5px 15px; border-radius: 10px; color: #2d3436; border: 1px solid #cbd5e0;">結尾</div>
+                    </div>
+                </div>
+
+                <!-- 結構二 -->
+                <div style="flex: 1; min-width: 320px; max-width: 450px; position: relative;">
+                    <strong style="color: var(--strong-blue); font-size: 1.1rem; display: block; margin-bottom: 20px; text-align: center;">參考結構二</strong>
+                    
+                    <div style="position: relative; height: 350px;">
+                        <!-- SVG 極清晰倒金字塔邊框 (藍色版) -->
+                        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;">
+                            <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
+                                <polygon points="1,1 99,1 50,99" fill="#fdfdfd" stroke="#0984e3" stroke-width="2" stroke-linejoin="round"/>
+                                <line x1="13" y1="25" x2="87" y2="25" stroke="#0984e3" stroke-width="2" />
+                                <line x1="26" y1="50" x2="74" y2="50" stroke="#0984e3" stroke-width="2" />
+                                <line x1="38" y1="75" x2="62" y2="75" stroke="#0984e3" stroke-width="2" />
+                            </svg>
+                        </div>
+                        
+                        <!-- Content layers -->
+                        <div style="position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; height: 350px;">
+                            <div style="height: 25%; width: 70%; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                                <span class="hint-dot" style="position: relative; left: auto; top: auto; display: inline-block; margin-bottom: 5px;" onclick="toggleAnswer('ans-struct-2-1')" title="點擊查看參考答案"></span>
+                                <div class="interactive-input" contenteditable="true" style="width: 100%; min-height: 25px; padding: 5px; text-align: center; font-size: 0.9rem; background: transparent; border-color: transparent;"></div>
+                                <div id="ans-struct-2-1" style="display: none; color: #0984e3; font-weight: bold; font-size: 0.9rem; text-align: center;">5W+1H+ 活動成果</div>
+                            </div>
+                            <div style="height: 25%; width: 50%; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                                <span class="hint-dot" style="position: relative; left: auto; top: auto; display: inline-block; margin-bottom: 5px;" onclick="toggleAnswer('ans-struct-2-2')" title="點擊查看參考答案"></span>
+                                <div class="interactive-input" contenteditable="true" style="width: 100%; min-height: 25px; padding: 2px; text-align: center; font-size: 0.9rem; background: transparent; border-color: transparent;"></div>
+                                <div id="ans-struct-2-2" style="display: none; color: #0984e3; font-weight: bold; font-size: 0.85rem; text-align: center;">活動盛況<br>名人 / 參加者感言</div>
+                            </div>
+                            <div style="height: 25%; width: 35%; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                                <span class="hint-dot" style="position: relative; left: auto; top: auto; display: inline-block; margin-bottom: 5px;" onclick="toggleAnswer('ans-struct-2-3')" title="點擊查看參考答案"></span>
+                                <div class="interactive-input" contenteditable="true" style="width: 100%; min-height: 25px; padding: 5px; text-align: center; font-size: 0.9rem; background: transparent; border-color: transparent;"></div>
+                                <div id="ans-struct-2-3" style="display: none; color: #0984e3; font-weight: bold; font-size: 0.9rem; text-align: center;">活動意義 / 目的</div>
+                            </div>
+                            <div style="height: 25%; width: 20%; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; padding-top: 5px;">
+                                <span class="hint-dot" style="position: relative; left: auto; top: auto; display: inline-block; margin-bottom: 5px;" onclick="toggleAnswer('ans-struct-2-4')" title="點擊查看參考答案"></span>
+                                <div class="interactive-input" contenteditable="true" style="width: 100%; min-height: 25px; padding: 2px; text-align: center; font-size: 0.8rem; background: transparent; border-color: transparent;"></div>
+                                <div id="ans-struct-2-4" style="display: none; color: #0984e3; font-weight: bold; font-size: 0.8rem; text-align: center;">主辦方感言</div>
+                            </div>
+                        </div>
+
+                        <!-- Labels on the right -->
+                        <div style="position: absolute; right: -80px; top: 10%; font-weight: 900; border: 2px solid #0984e3; color: #0984e3; padding: 5px 15px; border-radius: 10px; background: #fff;">導語</div>
+                        <div style="position: absolute; right: -80px; top: 40%; font-weight: 900; border: 2px solid #0984e3; color: #0984e3; padding: 5px 15px; border-radius: 10px; background: #fff;">主體</div>
+                        <div style="position: absolute; right: -80px; top: 80%; font-weight: 900; border: 2px solid #0984e3; color: #0984e3; padding: 5px 15px; border-radius: 10px; background: #fff;">結尾</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ================= PAGE 5 (互動範文) ================= -->
+        <div id="page5" class="page">
+            <div class="title-wrapper" style="position: relative;">
+                <span class="guide-dot" style="left: -40px; top: 25px;" onclick="showGuideModal('教學建議', '下面是「港灣競步賽」活動的新聞稿示範，請點擊右方的【內容概要面板】按鈕，在範文中標示出對應的寫作重點，讓學生更清楚新聞稿的結構鋪排。')" title="點擊查看教學指引"></span>
+                <div class="num-bubble">
+                    <div class="bg-blob" style="background: var(--candy-yellow);"></div>
+                    <div class="num" style="color: #ff7675;"><i class="fa-solid fa-lightbulb"></i></div>
+                </div>
+                <h1 class="main-title">研習筆記 (互動範文)</h1>
+            </div>
+
+            <!-- 切換標籤 (Tabs) -->
+            <div class="tab-btn-container">
+                <div id="tab-btn-1" class="tab-btn active" onclick="switchSample('sample-article-1', this)">結構示例一 (模式一)</div>
+                <div id="tab-btn-2" class="tab-btn" onclick="switchSample('sample-article-2', this)">結構示例二 (模式二)</div>
+            </div>
+
+            <!-- 互動式範文與右側按鈕區域 -->
+            <div class="interactive-article-container" style="display: flex; gap: 20px; align-items: flex-start; margin-bottom: 40px;">
+                
+                <!-- 結構示例一 -->
+                <div id="sample-article-1" class="newspaper-layout" style="margin-top: 0; margin-bottom: 0;">
+                    <div class="newspaper-title" style="color: #0984e3; border-bottom-color: #a3c4f3; font-size: 1.8rem;">新 聞 稿</div>
+                    <div class="newspaper-headline" style="color: #0984e3; font-size: 1.4rem;">
+                        <span class="hl-target hl-title">「港灣競步賽」圓滿結束 共籌得善款 133 萬元</span>
+                    </div>
+                    
+                    <div class="newspaper-text" style="color: #0984e3; margin-bottom: 20px;">
+                        <span class="hl-target hl-who">港灣有限公司與香江業餘田徑總會</span>攜手舉辦的<span class="hl-target hl-what">「港灣競步賽」</span>已於<span class="hl-target hl-when">昨天</span>在<span class="hl-target hl-where">中環遮打花園</span>順利結束。是次活動<span class="hl-target hl-how">吸引了近三千多名選手參加</span>，<span class="hl-target hl-why">為醫務管理局「健康資訊天地」</span><span class="hl-target hl-result">籌得 133 萬元善款</span>。大會邀得港灣行政總裁周其風、港灣公司主席陳浩鋒及香江業餘田徑總會會長毛可瑞一同擔任比賽主禮嘉賓。
+                    </div>
+                    
+                    <div class="newspaper-subhead" style="color: #0984e3;">籌款支持預防疾病</div>
+                    <div class="newspaper-text" style="color: #0984e3; margin-bottom: 20px;">
+                        第十屆港灣競步賽於昨天上午七時半至下午二時半在中環遮打花園舉行。<span class="hl-target hl-purpose">是次活動目的是推廣「步行有益身心」的訊息，為醫務管理局「健康資訊天地」籌款，用以推行健康教育及預防疾病的工作，讓上班族了解肥胖及相關的健康問題，掌握控制體重的方法，預防及降低患病風險。參加的選手既能夠為慈善出一分力，也可以通過運動來強身健體，一舉雙得。</span>
+                    </div>
+                    
+                    <div class="newspaper-subhead" style="color: #0984e3;">活動氣氛熱烈 選手踴躍參與</div>
+                    <div class="newspaper-text" style="color: #0984e3; margin-bottom: 10px;">
+                        <span class="hl-target hl-situation">當天各選手整裝待發，在港灣競步大使方申力的帶領下，向點出發。當中以男子國際賽的戰況最為激烈，台北、澳洲及泰國的選手你追我趕，觀眾不停地為他們歡呼打氣。選手和觀眾盡情投入，現場氣氛熱烈。</span>
+                    </div>
+                    <div class="newspaper-text" style="color: #0984e3; margin-bottom: 20px;">
+                        <span class="hl-target hl-situation">與此同時，各公司啦啦隊隊員表現出色，不斷做出高難度的動作，從隊員流暢的表演及合拍的節奏可以看出他們練習時的用心與盡力。他們為競步賽錦上添花，使比賽氣氛更為熱烈。</span>
+                    </div>
+                    
+                    <div class="newspaper-subhead" style="color: #0984e3;">比賽競爭激烈</div>
+                    <div class="newspaper-text" style="color: #0984e3; margin-bottom: 10px;">
+                        在個人組別方面，競爭雖然激烈，但獲得精英組（國際賽）男、女組冠軍的台北選手劉文健及日本選手田中由子均表示<span class="hl-target hl-quotes hl-participant" data-custom-label="參加者">輸贏並不重要，能為「健康資訊天地」籌款，非常有意義。</span>
+                    </div>
+                    <div class="newspaper-text" style="color: #0984e3; margin-bottom: 20px;">
+                        在公司組別方面，中其香港慈善基金奪得形象金獎，香江電力有限公司奪得啦啦隊金獎，而最高籌款獎則由信募集團獲得。他們都表示<span class="hl-target hl-quotes hl-participant" data-custom-label="參加者">會繼續參與下屆賽事，希望創造更好的成績。</span>
+                    </div>
+                    
+                    <div class="newspaper-subhead" style="color: #0984e3;">參加人數破歷史新高</div>
+                    <div class="newspaper-text" style="color: #0984e3; margin-bottom: 20px;">
+                        <span class="hl-target hl-situation">自 2011 年舉辦比賽以來，「港灣競步賽」每年報名人數不斷攀升，活動舉辦之初僅有 650 人參賽，今年的參賽人數達到 2880 人，成為歷來參與人數最多的賽事，足見市民的積極參與及支持。今年亦有 57 家公司參與，令活動生色不少。</span>
+                    </div>
+                    
+                    <div class="newspaper-subhead" style="color: #0984e3;">來年再接再厲</div>
+                    <div class="newspaper-text" style="color: #0984e3; margin-bottom: 20px;">
+                        是次活動<span class="hl-target hl-result">共籌得 133 萬元善款</span>，<span class="hl-target hl-quotes hl-organizer" data-custom-label="主辦方">港灣公司主席陳浩鋒先生於閉幕致辭時表示，感謝市民及各大機構慷慨解囊，踴躍捐輸，亦希望來年再接再厲，舉辦更有益健康的活動，籌得更多善款，讓更多市民受惠，帶動市民邁向健康生活。陳主席特別鳴謝協辦機構香江業餘田徑總會及贊助商信募集團、香江電力、中其香港有限公司的鼎力支持。</span>
+                    </div>
+                    
+                    <div class="newspaper-text" style="color: #0984e3; margin-top: 30px; font-weight: bold;">
+                        電郵：ckcheung@harbor.com.hk
+                    </div>
+                </div>
+
+                <!-- 結構示例二 -->
+                <div id="sample-article-2" class="newspaper-layout" style="margin-top: 0; margin-bottom: 0; display: none;">
+                    <div class="newspaper-title" style="color: #0984e3; border-bottom-color: #a3c4f3; font-size: 1.8rem;">新 聞 稿</div>
+                    <div class="newspaper-headline" style="color: #0984e3; font-size: 1.4rem;">
+                        <span class="hl-target hl-title">「港灣競步賽」圓滿結束 共籌得善款 133 萬元</span>
+                    </div>
+                    
+                    <div class="newspaper-text" style="color: #0984e3; margin-bottom: 20px;">
+                        <span class="hl-target hl-who">港灣有限公司與香江業餘田徑總會</span>攜手舉辦的<span class="hl-target hl-what">「港灣競步賽」</span>已於<span class="hl-target hl-when">昨天</span>在<span class="hl-target hl-where">中環遮打花園</span>順利結束。是次活動<span class="hl-target hl-how">吸引了近三千多名選手參加</span>，<span class="hl-target hl-why">為醫務管理局「健康資訊天地」</span><span class="hl-target hl-result">籌得 133 萬元善款</span>。大會邀得港灣行政總裁周其風、港灣公司主席陳浩鋒及香江業餘田徑總會會長毛可瑞一同擔任比賽主禮嘉賓。
+                    </div>
+
+                    <div class="newspaper-subhead" style="color: #0984e3;">活動氣氛熱烈 選手踴躍參與</div>
+                    <div class="newspaper-text" style="color: #0984e3; margin-bottom: 10px;">
+                        第十屆港灣競步賽於昨天上午七時半至下午二時半在中環遮打花園舉行。<span class="hl-target hl-situation">當天各選手整裝待發，在港灣競步大使方申力的帶領下，向終點出發。當中以男子國際賽的戰況最為激烈，台北、澳洲及泰國的選手你追我趕，觀眾不停地為他們歡呼打氣。選手和觀眾盡情投入，現場氣氛熱烈。</span>
+                    </div>
+                    <div class="newspaper-text" style="color: #0984e3; margin-bottom: 20px;">
+                        <span class="hl-target hl-situation">與此同時，各公司啦啦隊隊員表現出色，不斷做出高難度的動作。從隊員流暢的表演及合拍的節奏可以看出他們練習時的用心與盡力。他們為競步賽錦上添花，使比賽氣氛更為熱烈。</span>
+                    </div>
+
+                    <div class="newspaper-subhead" style="color: #0984e3;">比賽競爭激烈</div>
+                    <div class="newspaper-text" style="color: #0984e3; margin-bottom: 10px;">
+                        在個人組別方面，競爭雖然激烈，但獲得精英組（國際賽）男、女組冠軍的台北選手劉文健及日本選手田中由子均表示<span class="hl-target hl-quotes hl-participant" data-custom-label="參加者">輸贏並不重要，能為「健康資訊天地」籌款，非常有意義。</span>
+                    </div>
+                    <div class="newspaper-text" style="color: #0984e3; margin-bottom: 20px;">
+                        在公司組別方面，中其香港慈善基金奪得形象金獎，香江電力有限公司奪得啦啦隊金獎，而最高籌款獎則由信募集團獲得。他們都表示<span class="hl-target hl-quotes hl-participant" data-custom-label="參加者">會繼續參與下屆賽事，希望創造更好的成績。</span>
+                    </div>
+
+                    <div class="newspaper-subhead" style="color: #0984e3;">籌款支持預防疾病</div>
+                    <div class="newspaper-text" style="color: #0984e3; margin-bottom: 20px;">
+                        <span class="hl-target hl-purpose">是次活動目的是推廣「步行有益身心」的訊息，為醫務管理局「健康資訊天地」籌款，用以推行健康教育及預防疾病的工作，讓上班族了解肥胖及相關的健康問題，掌握控制體重的方法，預防及降低患病風險。參加的選手既能夠為慈善出一分力，也可以通過運動來強身健體，一舉兩得。</span>
+                    </div>
+
+                    <div class="newspaper-subhead" style="color: #0984e3;">參加人數破歷史新高</div>
+                    <div class="newspaper-text" style="color: #0984e3; margin-bottom: 20px;">
+                        <span class="hl-target hl-situation">自 2011 年舉辦比賽以來，「港灣競步賽」每年報名人數不斷攀升，活動舉辦之初僅有 650 人參賽，今年的參賽人數達到 2880 人，成為歷來參與人數最多的賽事，足見市民的積極參與及支持。今年亦有 57 家公司參與，令活動生色不少。</span>
+                    </div>
+
+                    <div class="newspaper-subhead" style="color: #0984e3;">來年再接再厲</div>
+                    <div class="newspaper-text" style="color: #0984e3; margin-bottom: 20px;">
+                        是次活動<span class="hl-target hl-result">共籌得 133 萬元善款</span>，<span class="hl-target hl-quotes hl-organizer" data-custom-label="主辦方">港灣公司主席陳浩鋒先生於閉幕致辭時表示，感謝市民及各大機構慷慨解囊，踴躍捐輸，亦希望來年再接再厲，舉辦更有益健康的活動，籌得更多善款，讓更多市民受惠，帶動市民邁向健康生活。陳主席特別鳴謝協辦機構香江業餘田徑總會及贊助商信募集團、香江電力、中其香港有限公司的鼎力支持。</span>
+                    </div>
+                </div>
+
+                <!-- 右側：內容概要按鈕面板 -->
+                <div class="hl-sidebar">
+                    <div class="hl-sidebar-title"><i class="fa-solid fa-list-check"></i> 內容概要面板</div>
+                    <button class="hl-btn hl-btn-clear" onclick="highlightText('clear', '', this)"><i class="fa-solid fa-eraser"></i> 清除所有標記</button>
+                    <button class="hl-btn" onclick="highlightText('title', '標題', this)">1. 標題</button>
+                    <button class="hl-btn" onclick="highlightText('who', 'WHO (何人)', this)">2. 導語 - 何人</button>
+                    <button class="hl-btn" onclick="highlightText('what', 'WHAT (何事)', this)">2. 導語 - 何事</button>
+                    <button class="hl-btn" onclick="highlightText('when', 'WHEN (何時)', this)">2. 導語 - 何時</button>
+                    <button class="hl-btn" onclick="highlightText('where', 'WHERE (何地)', this)">2. 導語 - 何地</button>
+                    <button class="hl-btn" onclick="highlightText('why', 'WHY (為何)', this)">2. 導語 - 為何</button>
+                    <button class="hl-btn" onclick="highlightText('how', 'HOW (如何)', this)">2. 導語 - 如何</button>
+                    <button class="hl-btn" onclick="highlightText('result', '活動成果', this)">3. 活動成果</button>
+                    <button class="hl-btn" onclick="highlightText('purpose', '活動意義 / 目的', this)">4. 活動意義 / 目的</button>
+                    <button class="hl-btn" onclick="highlightText('situation', '活動盛況', this)">5. 活動盛況</button>
+                    <button class="hl-btn" onclick="highlightText('quotes', '感言', this)">6. 主辦方 / 參加者感言</button>
+                </div>
+            </div>
+
+        </div>
+    </div><!-- End of document-container -->
+
+    <!-- ================= 彈出視窗與互動腳本 ================= -->
+
+    <div id="guide-modal" class="error-modal-overlay">
+        <div class="error-modal-box" style="border-top: 10px solid #0984e3;">
+            <button class="error-close-btn" onclick="closeGuideModal()">✖</button>
+            <h3 id="guide-title" style="margin-top: 0; font-size: 1.5rem; color: #0984e3;"></h3>
+            <p id="guide-text" style="font-size: 1.15rem; color: #3d4852; font-weight: bold; line-height: 1.6; margin-bottom: 0;"></p>
+        </div>
+    </div>
+
+    <script>
+        // 教學指引展開功能
+        function showGuideModal(title, text) {
+            document.getElementById('guide-title').innerHTML = '<i class="fa-solid fa-lightbulb"></i> ' + title;
+            document.getElementById('guide-text').innerText = text;
+            document.getElementById('guide-modal').style.display = 'flex';
+        }
+
+        function closeGuideModal() {
+            document.getElementById('guide-modal').style.display = 'none';
+        }
+
+        // 解答展開功能
+        function toggleAnswer(id) {
+            let element = document.getElementById(id);
+            if (element) {
+                element.style.display = (element.style.display === "none" || element.style.display === "") ? "block" : "none";
+            }
+        }
+
+        // 分頁切換功能
+        function switchPage(pageNum) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            
+            const targetPage = document.getElementById('page' + pageNum);
+            if(targetPage) {
+                targetPage.classList.add('active');
+            }
+            
+            const navButtons = document.querySelectorAll('.top-nav .nav-btn');
+            navButtons.forEach(btn => {
+                if(btn.getAttribute('onclick') === 'switchPage(' + pageNum + ')') {
+                    btn.classList.add('active');
+                }
+            });
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 互動範文：切換結構示例一與結構示例二
+        function switchSample(sampleId, btnElement) {
+            // 切換按鈕狀態
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            // 切換範文顯示
+            document.getElementById('sample-article-1').style.display = 'none';
+            document.getElementById('sample-article-2').style.display = 'none';
+            document.getElementById(sampleId).style.display = 'block';
+        }
+
+        // 互動範文：螢光筆標記與按鈕連動功能
+        function highlightText(category, label, btnElement) {
+            // 1. 清除所有標記與按鈕 active 狀態
+            document.querySelectorAll('.hl-target').forEach(el => {
+                el.classList.remove('hl-active');
+                el.removeAttribute('data-current-label');
+            });
+            document.querySelectorAll('.hl-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // 2. 若為「清除標記」，直接結束
+            if (category === 'clear') return;
+
+            // 3. 設定點擊按鈕為 active
+            if (btnElement) {
+                btnElement.classList.add('active');
+            }
+
+            // 4. 尋找對應 class 並加上 HIGHLIGHT 與標籤文字
+            const targets = document.querySelectorAll('.hl-' + category);
+            targets.forEach(el => {
+                el.classList.add('hl-active');
+                // 如果該元素有專屬的自定義標籤(如參加者、主辦方)，優先使用自定義標籤
+                let customLabel = el.getAttribute('data-custom-label');
+                el.setAttribute('data-current-label', customLabel ? customLabel : label);
+            });
+        }
+
+        // 儲存為圖片功能
+        function exportToImage(btnElement) {
+            const container = document.getElementById('exportContent');
+            if(!container) return;
+            const originalHTML = btnElement.innerHTML;
+            btnElement.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> 處理中...';
+            btnElement.style.pointerEvents = 'none';
+
+            const activePage = document.querySelector('.page.active');
+            if(activePage) {
+                activePage.style.animation = 'none';
+                activePage.style.opacity = '1';
+                activePage.style.transform = 'none';
+            }
+
+            html2canvas(container, {
+                scale: 2, 
+                backgroundColor: "#ffffff", 
+                useCORS: true,
+                allowTaint: true, 
+                logging: false
+            }).then(canvas => {
+                const imageURL = canvas.toDataURL("image/png");
+                const link = document.createElement("a");
+                link.href = imageURL;
+                link.download = "新聞稿練習_" + new Date().getTime() + ".png";
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                btnElement.innerHTML = originalHTML;
+                btnElement.style.pointerEvents = 'auto';
+                
+                if(activePage) {
+                    activePage.style.animation = ''; 
+                    activePage.style.opacity = '';
+                    activePage.style.transform = '';
+                }
+            }).catch(err => {
+                console.error("截圖失敗:", err);
+                alert("圖片匯出失敗，請稍後再試。");
+                btnElement.innerHTML = originalHTML;
+                btnElement.style.pointerEvents = 'auto';
+            });
+        }
+
+        // 儲存為 Word 功能
+        function exportHTMLToWord() {
+            var header = "<html xmlns:o='urn:schemas-microsoft-com:office:office' " +
+                "xmlns:w='urn:schemas-microsoft-com:office:word' " +
+                "xmlns='http://www.w3.org/TR/REC-html40'>" +
+                "<head><meta charset='utf-8'><title>新聞稿寫作練習</title>" +
+                "<style>" +
+                "body { font-family: 'Microsoft JhengHei', '微軟正黑體', sans-serif; color: #3d4852; line-height: 1.6; }" +
+                "h1 { font-size: 24pt; color: #2d3436; margin-bottom: 10px; }" +
+                "h3 { font-size: 16pt; color: #2d3436; margin-top: 20px; }" +
+                "table { border-collapse: collapse; width: 100%; margin-bottom: 20px; border: 2px solid #cbd5e0; }" +
+                "th { padding: 12px; font-size: 14pt; font-weight: bold; border: 2px solid #cbd5e0; }" +
+                "td { padding: 12px; vertical-align: top; border: 2px solid #cbd5e0; }" +
+                "ul, ol { margin-left: 20px; }" +
+                "li { margin-bottom: 8px; }" +
+                ".newspaper-layout { background-color: #fcfaf2; border: 1px solid #dcdde1; padding: 30px; font-family: 'PMingLiU', serif; color: #2f3640; margin-bottom: 30px; }" +
+                ".newspaper-title { text-align: center; font-size: 20pt; font-weight: bold; border-bottom: 2px solid #2f3640; padding-bottom: 10px; margin-bottom: 20px; }" +
+                ".newspaper-headline { text-align: center; font-size: 16pt; font-weight: bold; margin-bottom: 20px; color: #0984e3; }" +
+                ".newspaper-subhead { font-weight: bold; font-size: 14pt; margin-top: 20px; margin-bottom: 10px; color: #0984e3; }" +
+                ".newspaper-text { text-indent: 2em; line-height: 1.8; margin-bottom: 15px; font-size: 12pt; color: #0984e3; }" +
+                "</style></head><body>";
+            
+            var footer = "</body></html>";
+            
+            var activePage = document.querySelector('.page.active');
+            if(!activePage) return;
+            var cloneNode = activePage.cloneNode(true);
+            
+            cloneNode.style.display = 'block';
+            cloneNode.style.opacity = '1';
+            cloneNode.style.animation = 'none';
+            
+            // 處理原有填寫框
+            cloneNode.querySelectorAll('.interactive-input').forEach(function(input) {
+                var studentAnswer = input.innerText.trim();
+                var span = document.createElement('span');
+                if(studentAnswer === "" || studentAnswer === "點擊此處輸入學生答案..." || studentAnswer.includes("請撰寫完整的段落內文") || studentAnswer.includes("請寫出具吸引力的標題") || studentAnswer.includes("請在此處撰寫您的完整新聞稿")) {
+                    span.innerText = "_______________________";
+                    span.style.color = "#a0aec0";
+                } else {
+                    span.innerText = studentAnswer;
+                    span.style.color = "#ff7675"; 
+                    span.style.fontWeight = "bold";
+                }
+                input.parentNode.replaceChild(span, input);
+            });
+
+            // 匯出 Word 時將提示按鈕、紅藍點與導覽列移除
+            cloneNode.querySelectorAll('.options-bank, .reset-btn, .hint-dot, .guide-dot, .q-options-container, .error-modal-overlay, .guide-modal, .desktop-arrow, .hl-sidebar, .tab-btn-container').forEach(el => el.remove());
+            
+            // 將隱藏的範文也移除（只印出當下選擇的那篇範文）
+            cloneNode.querySelectorAll('[style*="display: none"], [style*="display:none"]').forEach(el => el.remove());
+
+            // 將高亮顏色保留在 Word 中 (若匯出前有標記)
+            cloneNode.querySelectorAll('.hl-active').forEach(el => {
+                if (el.classList.contains('hl-participant')) {
+                    el.style.backgroundColor = '#a29bfe';
+                } else if (el.classList.contains('hl-organizer')) {
+                    el.style.backgroundColor = '#81ecec';
+                } else if (el.classList.contains('hl-celebrity')) {
+                    el.style.backgroundColor = '#fab1a0';
+                } else {
+                    el.style.backgroundColor = '#ffeaa7';
+                }
+                el.style.color = '#2d3436';
+            });
+
+            var sourceHTML = cloneNode.outerHTML;
+
+            // 將 CSS 變數轉換為實際顏色色碼
+            const colorMap = {
+                '--candy-pink': '#ffb5a7',
+                '--candy-peach': '#fcd5ce',
+                '--candy-yellow': '#fdf0d5',
+                '--candy-mint': '#d8e2dc',
+                '--candy-blue': '#a3c4f3',
+                '--candy-purple': '#c8b6ff',
+                '--strong-blue': '#0984e3',
+                '--strong-orange': '#e17055',
+                '--strong-green': '#00b894',
+                '--strong-pink': '#ff7675',
+                '--strong-purple': '#6c5ce7',
+                '--strong-yellow': '#fdcb6e',
+                '--accent-main': '#f77f00',
+                '--border-color': '#e2e8f0'
+            };
+            
+            for (const [variable, hex] of Object.entries(colorMap)) {
+                const regex = new RegExp(`var\\(${variable}\\)`, 'g');
+                sourceHTML = sourceHTML.replace(regex, hex);
+            }
+
+            var fullHTML = header + sourceHTML + footer;
+            var source = 'data:application/vnd.ms-word;charset=utf-8,' + encodeURIComponent(fullHTML);
+            
+            var fileDownload = document.createElement("a");
+            document.body.appendChild(fileDownload);
+            fileDownload.href = source;
+            fileDownload.download = '港灣競步賽_寫作練習_學生作答.doc';
+            fileDownload.click();
+            document.body.removeChild(fileDownload);
+        }
+    </script>
+</body>
+</html>
